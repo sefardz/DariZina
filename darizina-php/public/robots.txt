@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /install
+Disallow: /storage
+Disallow: /config
+Allow: /
+Sitemap: /sitemap.xml

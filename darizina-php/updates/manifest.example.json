@@ -1,0 +1,8 @@
+{
+  "name": "DariZina",
+  "version": "1.0.1",
+  "min_php": "8.2.0",
+  "released_at": "2026-12-23",
+  "migrations": [],
+  "notes": "Example update manifest. Protected paths (config/database.php, public/uploads/, storage/) are never overwritten."
+}

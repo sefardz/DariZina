@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Generated automatically by the DariZina Installation Wizard.
+ * Never commit real production credentials or expose /config publicly.
+ */
+return [
+    'driver' => 'mysql',
+    'host' => '127.0.0.1',
+    'port' => 3306,
+    'database' => 'darizina_store',
+    'username' => 'darizina_user',
+    'password' => 'CHANGE_ME',
+    'charset' => 'utf8mb4',
+    'collation' => 'utf8mb4_unicode_ci',
+];

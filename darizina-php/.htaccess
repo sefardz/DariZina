@@ -1,0 +1,35 @@
+# DariZina Root Security Rules (Apache)
+# Preferred deployment: point your domain DocumentRoot directly to /public.
+# Fallback deployment when DocumentRoot cannot be changed on shared hosting.
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to sensitive directories and dotfiles
+    RewriteRule ^(\.env|\.git|app|config|database|storage|templates|updates|languages|vendor) - [F,L,NC]
+    RewriteRule \.(sql|log|bak|ini|sh|lock|md|json)$ - [F,L,NC]
+
+    # Route /install to the installer (self-locks once storage/installed.lock exists)
+    RewriteRule ^install/?$ installer/index.php [L,QSA]
+
+    # Route /admin cleanly to the independent admin entry point
+    RewriteRule ^admin(?:/(.*))?$ admin/index.php?route=$1 [L,QSA]
+
+    # Serve static files from /public/assets and /public/uploads
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+    RewriteRule ^uploads/(.*)$ public/uploads/$1 [L]
+
+    # Forward all remaining requests to the public front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ public/index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

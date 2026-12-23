@@ -1,0 +1,7 @@
+DariZina Commercial Software License
+Copyright (c) 2026 DariZina. All rights reserved.
+
+Each licensed copy grants the purchaser the right to install and operate one
+independent DariZina storefront on compatible PHP 8.2+ / MySQL hosting with its
+own dedicated database. Redistribution or resale of the source package without
+written permission is prohibited.
